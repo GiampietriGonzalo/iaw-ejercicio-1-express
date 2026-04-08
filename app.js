@@ -22,6 +22,31 @@ app.get('/contacto', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'contact.html'));
 });
 
+// Ruta POST /contacto para procesar el formulario
+app.post('/contacto', (req, res) => {
+  const { nombre, mensaje } = req.body;
+  res.send(`
+    <!doctype html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Contacto recibido</title>
+      <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+      <div class="container">
+        <h1>¡Gracias por tu mensaje ${nombre ? nombre : ''}!</h1>
+        <div id="message-container">
+          <p><strong>Tú mensaje:</strong> ${mensaje ? mensaje : ''}</p>
+        </div>
+          <a href="/contacto" class="button-link">Volver al formulario</a>
+      </div>
+    </body>
+    </html>
+  `);
+});
+
 // Middleware básico para manejo de errores
 app.use((err, req, res, next) => {
   console.error(err.stack);
