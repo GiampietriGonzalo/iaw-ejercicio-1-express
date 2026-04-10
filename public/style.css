@@ -27,6 +27,7 @@ body {
     color: rgb(0, 0, 0);
     font-size: 16px;
     font-weight: normal;
+    width: fit-content;
     line-height: 16px;
     padding: 0.7rem;
     border-radius: 4px;

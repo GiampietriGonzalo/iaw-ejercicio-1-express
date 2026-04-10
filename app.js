@@ -1,17 +1,39 @@
 const express = require('express');
 const path = require('path');
 const app = express();
+let visitCounter = 0;
 
-// Middleware
+// Middleware para parsear JSON
 app.use(express.json());
+
+// Middleware para parsear datos de formularios (application/x-www-form-urlencoded)
 app.use(express.urlencoded({ extended: true }));
 
-// Servir archivos estáticos desde la carpeta 'public'
-app.use(express.static('public'));
+// Set resources path
+app.use(express.static(path.join(__dirname, 'public')));
 
 // Rutas
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  visitCounter++;
+  res.sendFile(path.join(__dirname, 'public', 'main.html'));
+});
+
+app.get('/contador', (req, res) => {
+  res.send(`
+    <html>
+      <head>
+        <title>Contador de visitas</title>
+        <link rel="stylesheet" href="style.css"/>
+      </head>
+      <body>
+        <div class="container">
+          <h1>Contador de visitas</h1>
+          <p>Has visitado la página principal ${visitCounter} veces.</p>
+          <a class="button-link" href="/">Volver a inicio</a>
+        </div>
+      </body>
+    </html>
+  `);
 });
 
 app.get('/acerca', (req, res) => {
