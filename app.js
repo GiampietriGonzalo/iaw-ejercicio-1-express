@@ -24,8 +24,11 @@ app.get('/contador', (req, res) => {
       <head>
         <title>Contador de visitas</title>
         <link rel="stylesheet" href="style.css"/>
+
+        <script src="scripts.js" defer></script>
       </head>
       <body>
+        <div id="topnav-container"></div>
         <div class="container">
           <h1>Contador de visitas</h1>
           <p>Has visitado la página principal ${visitCounter} veces.</p>
@@ -54,9 +57,12 @@ app.post('/contacto', (req, res) => {
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Contacto recibido</title>
+
       <link rel="stylesheet" href="style.css" />
+      <script src="scripts.js" defer></script>
     </head>
     <body>
+      <div id="topnav-container"></div>
       <div class="container">
         <h1>¡Gracias por tu mensaje ${nombre ? nombre : ''}!</h1>
         <div id="message-container">
@@ -87,8 +93,10 @@ app.post('/selector-lenguajes', (req, res) => {
       <title>Lenguaje seleccionado</title>
 
       <link rel="stylesheet" href="style.css" />
+      <script src="scripts.js" defer></script>
     </head>
     <body>
+      <div id="topnav-container"></div>
       <div class="container">
         <h1>Lenguaje seleccionado</h1>
         <p>Has seleccionado: ${language}</p>
