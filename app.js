@@ -62,7 +62,41 @@ app.post('/contacto', (req, res) => {
         <div id="message-container">
           <p><strong>Tú mensaje:</strong> ${mensaje ? mensaje : ''}</p>
         </div>
+        <div id="buttons-container">
           <a href="/contacto" class="button-link">Volver al formulario</a>
+        </div>
+      </div>
+    </body>
+    </html>
+  `);
+});
+
+app.get('/selector-lenguajes', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'languagesSelector.html'));
+});
+
+app.post('/selector-lenguajes', (req, res) => {
+  const { language } = req.body;
+
+  res.send(`
+    <!doctype html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Lenguaje seleccionado</title>
+
+      <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+      <div class="container">
+        <h1>Lenguaje seleccionado</h1>
+        <p>Has seleccionado: ${language}</p>
+        <br>
+        <div id="buttons-container">
+          <a href="/selector-lenguajes" class="button-link">Volver al selector</a>
+          <a href="/" class="button-link">Volver a inicio</a>
+        </div>
       </div>
     </body>
     </html>
