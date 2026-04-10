@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Mensajes</title>
+    <script src="scripts.js" defer></script>
+</head>
+<body>
+    <div id="topnav-container"></div>
+    <div class="container">
+        <div id="text-container">
+            <h1>Escribe un mensaje</h1>
+            <form id="message-form" class="form">
+                <label for="name">Nombre:</label><br />
+                <input type="text" id="name" name="nombre" value="Nombre" autocomplete="given-name"required />
+                <br /><br />
+                <label for="message">Mensaje:</label><br />
+                <textarea id="message" name="mensaje" rows="10" required></textarea>
+                <br /><br />
+                <button type="button" id="submit-message" onClick="addMessage();">Enviar</button>
+            </form>
+        </div>
+        <div id="messages-container">
+        </div>
+    </div>
+</body>
+</html>
