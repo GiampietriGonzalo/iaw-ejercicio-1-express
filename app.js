@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const app = express();
+const { productos } = require('./productos');
 let visitCounter = 0;
 let messages = [];
 
@@ -112,6 +113,14 @@ app.post('/contacto', (req, res) => {
     </body>
     </html>
   `);
+});
+
+app.get('/api/productos', (req, res) => {
+  res.json(productos);
+});
+
+app.get('/products', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'products.html'));
 });
 
 

@@ -34,7 +34,7 @@ function displayMessages() {
 
     for (let i = 0; i < messages.length; i++) {
         const messageElement = document.createElement('div');
-        messageElement.classList.add('message-item');
+        messageElement.classList.add('item');
         messageElement.innerHTML = `
         <strong>Nombre: </strong> ${messages[i].name}
         <br>
