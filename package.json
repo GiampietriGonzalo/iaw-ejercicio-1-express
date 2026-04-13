@@ -8,10 +8,11 @@
     "dev": "node --watch app.js"
   },
   "dependencies": {
+    "@faker-js/faker": "^10.4.0",
     "express": "^5.2.1"
   },
   "engines": {
     "node": ">=22.0.0"
   },
   "packageManager": "pnpm@10.12.1"
-} 
+}

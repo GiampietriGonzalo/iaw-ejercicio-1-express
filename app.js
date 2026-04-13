@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const { faker } = require('@faker-js/faker');
 const app = express();
 const { productos } = require('./productos');
 let visitCounter = 0;
@@ -119,6 +120,12 @@ app.get('/products', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'products.html'));
 });
 
+app.get('/frase', (req, res) => {
+  const phrase = faker.hacker.phrase();
+  const jsonResponse = { phrase };
+  res.json(jsonResponse);
+});
+
 // APIS
 app.get('/api/productos', (req, res) => {
   res.json(productos);
@@ -128,7 +135,6 @@ app.post('/api/contacto', (req, res) => {
   const { name, message } = req.body;
   res.json({ name, message });
 });
-
 
 // Iniciar servidor
 const PORT = process.env.PORT || 3000;

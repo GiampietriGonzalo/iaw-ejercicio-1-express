@@ -76,3 +76,24 @@ async function postMessage() {
         console.log(error.message);
     }
 }
+
+let phraseGiven = false;
+async function fetchPhrase() {
+    if (!phraseGiven) {
+        phraseGiven = true;
+        const container = document.getElementsByClassName('container')[0];
+        try {
+            const response = await fetch('/frase');
+            const phrase = await response.json();
+            console.log(phrase);
+            container.innerHTML += `
+                <p><strong>Frase del día:</strong> ${phrase.phrase}</p>
+            `;
+
+            document.getElementById('phrase-container').innerHTML = '<br />';
+        } catch (error) {
+            console.log('Error al obtener la frase');
+            console.log(error.message);
+        }
+    }
+}
