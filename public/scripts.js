@@ -44,3 +44,35 @@ function displayMessages() {
         messagesContainer.appendChild(messageElement);
     }
 }
+
+async function postMessage() {
+    const name = document.getElementById('nombre').value;
+    const message = document.getElementById('mensaje').value;
+
+    try {
+        const response = await fetch('/api/contacto', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: name,
+                message: message
+            })
+        });
+
+        const data = await response.json();
+        const container = document.getElementById('text-container');
+        const messageElement = document.createElement('div');
+
+        messageElement.classList.add('item');
+        messageElement.innerHTML = `
+            ${data.name} <br />
+             ${data.message}
+        `;
+
+        container.appendChild(messageElement);
+   
+    } catch (error) {
+        console.log('Error al hacer post del mensaje');
+        console.log(error.message);
+    }
+}

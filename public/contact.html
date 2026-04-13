@@ -17,13 +17,14 @@
         <div id="text-container">
             <h1>Contacto</h1>
             <p>Esta es la página de contacto.</p>
-            <form id="contact-form" action="/contacto" method="POST" class="contact-form">
+            <form id="contact-form" class="contact-form">
                 <label for="nombre">Nombre:</label><br />
                 <input type="text" id="nombre" name="nombre" autocomplete="given-name" required /><br /><br />
                 <label for="mensaje">Mensaje:</label><br />
                 <textarea id="mensaje" name="mensaje" rows="4" required></textarea><br /><br />
-                <button type="submit">Enviar</button>
+                <button type="button" onClick='postMessage()'>Enviar</button>
             </form>
+            <br />
         </div>
     </div>
 </body>

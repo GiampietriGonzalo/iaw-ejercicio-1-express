@@ -115,12 +115,18 @@ app.post('/contacto', (req, res) => {
   `);
 });
 
+app.get('/products', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'products.html'));
+});
+
+// APIS
 app.get('/api/productos', (req, res) => {
   res.json(productos);
 });
 
-app.get('/products', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'products.html'));
+app.post('/api/contacto', (req, res) => {
+  const { name, message } = req.body;
+  res.json({ name, message });
 });
 
 
